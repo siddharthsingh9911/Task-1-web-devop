@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4 — Room Booking Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app">
+
+  <!-- CSS-only page navigation -->
+  <input type="radio" name="page" id="page-a" class="page-toggle" checked>
+  <input type="radio" name="page" id="page-b" class="page-toggle">
+  <input type="radio" name="page" id="page-cd" class="page-toggle">
+  <input type="radio" name="page" id="page-e" class="page-toggle">
+  <input type="radio" name="page" id="page-fg" class="page-toggle">
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <img
+        src="assets/nit-trichy-logo.png"
+        alt="National Institute of Technology Tiruchirappalli"
+        class="brand-logo"
+      >
+      <div>
+        <p class="brand-title">Room Booking</p>
+        <p class="brand-subtitle">Portal Prototype</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-group-label">Admin</p>
+      <label for="page-a" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">A</span>
+        Room Inventory
+      </label>
+      <label for="page-e" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">E</span>
+        Override Logs
+      </label>
+
+      <p class="nav-group-label">User</p>
+      <label for="page-b" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">B</span>
+        Book a Room
+      </label>
+      <label for="page-fg" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">F/G</span>
+        My Bookings
+      </label>
+
+      <p class="nav-group-label">Workflow</p>
+      <label for="page-cd" class="nav-link">
+        <span class="nav-icon" aria-hidden="true">C/D</span>
+        Emergency Approval
+      </label>
+    </nav>
+
+    <footer class="sidebar-footer">
+      <p>Task 4 Prototype</p>
+      <p class="muted">Static HTML/CSS Demo</p>
+    </footer>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-heading">Room Booking Portal</h1>
+      <p class="page-subheading">Multi-module dashboard prototype</p>
+    </div>
+
+    <div class="topbar-right">
+      <details class="notification-center">
+        <summary class="notification-trigger" aria-label="Open notification center">
+          <span class="bell-icon" aria-hidden="true">&#128276;</span>
+          <span class="notification-badge">2</span>
+        </summary>
+        <div class="notification-dropdown">
+          <header class="notification-header">
+            <h2>Notifications</h2>
+            <span class="badge-soft">2 unread</span>
+          </header>
+          <ul class="notification-list">
+            <li class="notification-item unread">
+              <p class="notification-title">Booking Confirmed</p>
+              <p class="notification-body">
+                Your booking for <strong>Conference Room B</strong> on
+                <strong>Aug 18, 2026 · 10:00–11:30 AM</strong> has been confirmed.
+                Confirmation ID: <code>RB-2026-0818-0042</code>.
+              </p>
+              <time datetime="2026-08-16T09:14:00">Aug 16, 2026 · 9:14 AM</time>
+            </li>
+            <li class="notification-item unread">
+              <p class="notification-title">Email Sent</p>
+              <p class="notification-body">
+                A confirmation email was sent to <strong>siddharth@university.edu</strong>:
+                <em>"Your room reservation is approved. Please arrive 10 minutes early for setup."</em>
+              </p>
+              <time datetime="2026-08-16T09:14:05">Aug 16, 2026 · 9:14 AM</time>
+            </li>
+            <li class="notification-item">
+              <p class="notification-title">Reminder</p>
+              <p class="notification-body">
+                Upcoming booking tomorrow: <strong>Study Pod 3</strong>, 2:00–4:00 PM.
+              </p>
+              <time datetime="2026-08-15T16:00:00">Aug 15, 2026 · 4:00 PM</time>
+            </li>
+          </ul>
+          <footer class="notification-footer">
+            <a href="#" class="text-link">Mark all as read</a>
+          </footer>
+        </div>
+      </details>
+
+      <div class="user-chip">
+        <span class="avatar" aria-hidden="true">SS</span>
+        <span>Siddharth Singh</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Module A — Room Inventory Management -->
+    <section class="view view-a" aria-labelledby="heading-a">
+      <header class="view-header">
+        <div>
+          <p class="module-tag">Module A</p>
+          <h2 id="heading-a">Room Inventory Management</h2>
+          <p class="view-description">Admin view — manage available rooms and capacity limits.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Current Room Inventory</h3>
+          <span class="badge-soft">6 rooms</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Capacity / Size Limit</th>
+                <th scope="col">Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conference Room A</td>
+                <td>20 people</td>
+                <td>Building 1 · Floor 2 · East Wing</td>
+              </tr>
+              <tr>
+                <td>Conference Room B</td>
+                <td>12 people</td>
+                <td>Building 1 · Floor 2 · West Wing</td>
+              </tr>
+              <tr>
+                <td>Lecture Hall 101</td>
+                <td>80 people</td>
+                <td>Building 2 · Ground Floor</td>
+              </tr>
+              <tr>
+                <td>Study Pod 3</td>
+                <td>4 people</td>
+                <td>Library · Floor 3 · Quiet Zone</td>
+              </tr>
+              <tr>
+                <td>Seminar Room C</td>
+                <td>30 people</td>
+                <td>Building 3 · Floor 1</td>
+              </tr>
+              <tr>
+                <td>Media Lab</td>
+                <td>15 people</td>
+                <td>Innovation Center · Floor 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Add New Room</h3>
+        </div>
+        <form class="form-grid" action="#" method="get">
+          <div class="form-field">
+            <label for="room-name">Room Name</label>
+            <input type="text" id="room-name" name="room-name" placeholder="e.g. Collaboration Suite D" required>
+          </div>
+          <div class="form-field">
+            <label for="room-capacity">Capacity / Size Limit</label>
+            <input type="number" id="room-capacity" name="room-capacity" min="1" max="500" placeholder="e.g. 25" required>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="room-location">Location</label>
+            <input type="text" id="room-location" name="room-location" placeholder="Building · Floor · Zone" required>
+          </div>
+          <div class="form-actions form-field-full">
+            <button type="submit" class="btn btn-primary">Add Room</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Module B — Booking Request & Slot Availability -->
+    <section class="view view-b" aria-labelledby="heading-b">
+      <header class="view-header">
+        <div>
+          <p class="module-tag">Module B</p>
+          <h2 id="heading-b">Booking Request &amp; Slot Availability</h2>
+          <p class="view-description">User view — request a room and review availability.</p>
+        </div>
+      </header>
+
+      <div class="alert alert-success" role="status">
+        <span class="alert-icon" aria-hidden="true">&#10003;</span>
+        <div>
+          <strong>Booking confirmed — auto-assigned</strong>
+          <p>
+            Your request has been approved. Confirmation ID:
+            <code>RB-2026-0818-0042</code> ·
+            <strong>Conference Room B</strong> · Aug 18, 2026 · 10:00–11:30 AM.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>New Booking Request</h3>
+          </div>
+          <form class="form-grid" action="#" method="get">
+            <div class="form-field form-field-full">
+              <label for="select-room">Select Room</label>
+              <select id="select-room" name="room" required>
+                <option value="" disabled selected>Choose a room…</option>
+                <option value="conf-a">Conference Room A (20 people)</option>
+                <option value="conf-b">Conference Room B (12 people)</option>
+                <option value="lecture-101">Lecture Hall 101 (80 people)</option>
+                <option value="study-3">Study Pod 3 (4 people)</option>
+                <option value="seminar-c">Seminar Room C (30 people)</option>
+                <option value="media-lab">Media Lab (15 people)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="booking-date">Date</label>
+              <input type="date" id="booking-date" name="date" value="2026-08-18" required>
+            </div>
+            <div class="form-field">
+              <label for="time-slot">Time Slot</label>
+              <select id="time-slot" name="time-slot" required>
+                <option value="" disabled selected>Select a slot…</option>
+                <option value="0900-1030">09:00 – 10:30 AM</option>
+                <option value="1000-1130" selected>10:00 – 11:30 AM (requested)</option>
+                <option value="1300-1430">01:00 – 02:30 PM</option>
+                <option value="1500-1630">03:00 – 04:30 PM</option>
+              </select>
+            </div>
+            <div class="form-actions form-field-full">
+              <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel panel-warning">
+          <div class="panel-header">
+            <h3>Occupied — Alternative Suggestions</h3>
+            <span class="badge badge-warning">Conflict detected</span>
+          </div>
+          <p class="panel-intro">
+            <strong>Conference Room B</strong> is occupied on Aug 18, 2026 · 10:00–11:30 AM
+            (booked by Faculty Meeting). Consider these alternatives:
+          </p>
+          <ul class="suggestion-list">
+            <li class="suggestion-item">
+              <div>
+                <strong>Same room, different time</strong>
+                <p>Conference Room B · Aug 18 · 01:00–02:30 PM · Capacity: 12</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary">Select Slot</button>
+            </li>
+            <li class="suggestion-item">
+              <div>
+                <strong>Similar size room</strong>
+                <p>Seminar Room C · Aug 18 · 10:00–11:30 AM · Capacity: 30</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary">Select Room</button>
+            </li>
+            <li class="suggestion-item">
+              <div>
+                <strong>Smaller adequate room</strong>
+                <p>Media Lab · Aug 18 · 10:00–11:30 AM · Capacity: 15</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary">Select Room</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module C & D — Emergency Override & Admin Approval -->
+    <section class="view view-cd" aria-labelledby="heading-cd">
+      <header class="view-header">
+        <div>
+          <p class="module-tag">Modules C &amp; D</p>
+          <h2 id="heading-cd">Emergency Override &amp; Admin Approval</h2>
+          <p class="view-description">Flag urgent requests and review the admin approval queue.</p>
+        </div>
+      </header>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Submit Emergency Booking Request</h3>
+          </div>
+          <form class="form-grid" action="#" method="get">
+            <div class="form-field form-field-full">
+              <label for="emergency-room">Select Room</label>
+              <select id="emergency-room" name="room" required>
+                <option value="conf-b" selected>Conference Room B (12 people)</option>
+                <option value="seminar-c">Seminar Room C (30 people)</option>
+                <option value="lecture-101">Lecture Hall 101 (80 people)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="emergency-date">Date</label>
+              <input type="date" id="emergency-date" name="date" value="2026-08-18" required>
+            </div>
+            <div class="form-field">
+              <label for="emergency-slot">Time Slot</label>
+              <select id="emergency-slot" name="time-slot" required>
+                <option value="1000-1130" selected>10:00 – 11:30 AM</option>
+                <option value="1300-1430">01:00 – 02:30 PM</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label class="checkbox-label">
+                <input type="checkbox" name="emergency" checked>
+                Flag as emergency override request
+              </label>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="emergency-reason">Reason for Emergency <span class="required-mark">*</span></label>
+              <textarea id="emergency-reason" name="reason" rows="4" placeholder="Describe why this booking requires immediate override approval…" required>Critical department review meeting — external auditors arriving on short notice and standard booking window has closed.</textarea>
+            </div>
+            <div class="form-actions form-field-full">
+              <button type="submit" class="btn btn-primary">Submit Emergency Request</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Admin Approval Queue</h3>
+            <span class="badge badge-danger">3 pending</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Requester Name</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col">Conflicting Existing Booking</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dr. Priya Nair</td>
+                  <td>External audit panel requires secured meeting space on short notice.</td>
+                  <td>Conference Room B · Aug 18 · 10:00–11:30 AM · Faculty Meeting (Prof. Chen)</td>
+                  <td class="action-cell">
+                    <button type="button" class="btn btn-sm btn-success">Accept</button>
+                    <button type="button" class="btn btn-sm btn-danger">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>James Okonkwo</td>
+                  <td>Server outage war-room — need immediate access to presentation equipment.</td>
+                  <td>Media Lab · Aug 17 · 03:00–04:30 PM · Student Workshop (CS Club)</td>
+                  <td class="action-cell">
+                    <button type="button" class="btn btn-sm btn-success">Accept</button>
+                    <button type="button" class="btn btn-sm btn-danger">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mei Lin</td>
+                  <td>Medical training simulation moved up due to instructor flight change.</td>
+                  <td>Seminar Room C · Aug 19 · 09:00–10:30 AM · Orientation (HR Dept.)</td>
+                  <td class="action-cell">
+                    <button type="button" class="btn btn-sm btn-success">Accept</button>
+                    <button type="button" class="btn btn-sm btn-danger">Reject</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module E — Admin Override Logs -->
+    <section class="view view-e" aria-labelledby="heading-e">
+      <header class="view-header">
+        <div>
+          <p class="module-tag">Module E</p>
+          <h2 id="heading-e">Admin Override Logs</h2>
+          <p class="view-description">Manage current allocations and review the audit trail.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Current Allocations</h3>
+          <span class="badge-soft">5 active</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Room</th>
+                <th scope="col">Assignee</th>
+                <th scope="col">Date &amp; Time</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Conference Room B</td>
+                <td>Siddharth Singh</td>
+                <td>Aug 18, 2026 · 10:00–11:30 AM</td>
+                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                <td class="action-cell action-group">
+                  <button type="button" class="btn btn-xs btn-outline">Assign</button>
+                  <button type="button" class="btn btn-xs btn-outline">Reassign</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Lecture Hall 101</td>
+                <td>Dept. of Physics</td>
+                <td>Aug 20, 2026 · 09:00–11:00 AM</td>
+                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                <td class="action-cell action-group">
+                  <button type="button" class="btn btn-xs btn-outline">Assign</button>
+                  <button type="button" class="btn btn-xs btn-outline">Reassign</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Study Pod 3</td>
+                <td>Emily Torres</td>
+                <td>Aug 17, 2026 · 02:00–04:00 PM</td>
+                <td><span class="status-pill status-pending">Pending</span></td>
+                <td class="action-cell action-group">
+                  <button type="button" class="btn btn-xs btn-outline">Assign</button>
+                  <button type="button" class="btn btn-xs btn-outline">Reassign</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Media Lab</td>
+                <td>CS Club</td>
+                <td>Aug 17, 2026 · 03:00–04:30 PM</td>
+                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                <td class="action-cell action-group">
+                  <button type="button" class="btn btn-xs btn-outline">Assign</button>
+                  <button type="button" class="btn btn-xs btn-outline">Reassign</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Seminar Room C</td>
+                <td>HR Department</td>
+                <td>Aug 19, 2026 · 09:00–10:30 AM</td>
+                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                <td class="action-cell action-group">
+                  <button type="button" class="btn btn-xs btn-outline">Assign</button>
+                  <button type="button" class="btn btn-xs btn-outline">Reassign</button>
+                  <button type="button" class="btn btn-xs btn-danger-outline">Cancel</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel panel-audit">
+        <div class="panel-header">
+          <h3>Audit Log</h3>
+          <span class="badge-soft">Recent changes</span>
+        </div>
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th scope="col">Who</th>
+                <th scope="col">When</th>
+                <th scope="col">What Changed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Admin · R. Kapoor</td>
+                <td>Aug 16, 2026 · 08:42 AM</td>
+                <td>Accepted emergency override for Dr. Priya Nair — reassigned Faculty Meeting to Seminar Room C.</td>
+              </tr>
+              <tr>
+                <td>Admin · R. Kapoor</td>
+                <td>Aug 15, 2026 · 04:18 PM</td>
+                <td>Manually cancelled booking RB-2026-0815-0031 (Study Pod 3) due to maintenance closure.</td>
+              </tr>
+              <tr>
+                <td>System</td>
+                <td>Aug 15, 2026 · 02:05 PM</td>
+                <td>Auto-assigned Conference Room B to Siddharth Singh (RB-2026-0818-0042).</td>
+              </tr>
+              <tr>
+                <td>Admin · M. Alvarez</td>
+                <td>Aug 14, 2026 · 11:30 AM</td>
+                <td>Reassigned Media Lab from Individual Booking to CS Club workshop (capacity override).</td>
+              </tr>
+              <tr>
+                <td>Admin · M. Alvarez</td>
+                <td>Aug 13, 2026 · 09:55 AM</td>
+                <td>Added new room "Collaboration Suite D" — capacity 25, Building 4 Floor 2.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module F & G — Notifications & User Booking Management -->
+    <section class="view view-fg" aria-labelledby="heading-fg">
+      <header class="view-header">
+        <div>
+          <p class="module-tag">Modules F &amp; G</p>
+          <h2 id="heading-fg">User Dashboard &amp; Notifications</h2>
+          <p class="view-description">Manage your bookings and review in-app notification messages.</p>
+        </div>
+      </header>
+
+      <div class="panel panel-inline-notification">
+        <div class="panel-header">
+          <h3>In-App Notification Center</h3>
+          <span class="badge-soft">Preview</span>
+        </div>
+        <p class="panel-intro">Click the bell icon in the top bar to open the notification dropdown. Sample messages below:</p>
+        <div class="notification-preview-grid">
+          <article class="message-card">
+            <header>
+              <span class="message-type message-type-email">Email</span>
+              <time datetime="2026-08-16T09:14:05">Aug 16, 2026 · 9:14 AM</time>
+            </header>
+            <h4>Booking Confirmation Email</h4>
+            <p class="message-copy">
+              <strong>To:</strong> siddharth@university.edu<br>
+              <strong>Subject:</strong> Room Booking Confirmed — RB-2026-0818-0042<br><br>
+              Dear Siddharth,<br><br>
+              Your booking for <strong>Conference Room B</strong> on
+              <strong>Monday, Aug 18, 2026</strong> from <strong>10:00 AM to 11:30 AM</strong>
+              has been confirmed. Please check in at the reception desk 10 minutes prior to your slot.<br><br>
+              — Room Booking Portal
+            </p>
+          </article>
+          <article class="message-card">
+            <header>
+              <span class="message-type message-type-app">In-App</span>
+              <time datetime="2026-08-16T09:14:00">Aug 16, 2026 · 9:14 AM</time>
+            </header>
+            <h4>Booking Confirmed</h4>
+            <p class="message-copy">
+              Your request for Conference Room B (Aug 18 · 10:00–11:30 AM) was auto-assigned and confirmed.
+              Confirmation ID: <code>RB-2026-0818-0042</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Upcoming Bookings</h3>
+            <span class="badge-soft">2 scheduled</span>
+          </div>
+          <ul class="booking-list">
+            <li class="booking-card">
+              <div class="booking-info">
+                <h4>Conference Room B</h4>
+                <p>Aug 18, 2026 · 10:00–11:30 AM</p>
+                <p class="booking-meta">ID: RB-2026-0818-0042 · 8 attendees expected</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger-outline">Cancel Booking</button>
+            </li>
+            <li class="booking-card">
+              <div class="booking-info">
+                <h4>Study Pod 3</h4>
+                <p>Aug 22, 2026 · 02:00–04:00 PM</p>
+                <p class="booking-meta">ID: RB-2026-0822-0058 · Group study session</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger-outline">Cancel Booking</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Past Bookings</h3>
+            <span class="badge-soft">3 completed</span>
+          </div>
+          <ul class="booking-list booking-list-past">
+            <li class="booking-card">
+              <div class="booking-info">
+                <h4>Media Lab</h4>
+                <p>Aug 10, 2026 · 01:00–02:30 PM</p>
+                <p class="booking-meta">ID: RB-2026-0810-0024 · Completed</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" disabled>Cancel Booking</button>
+            </li>
+            <li class="booking-card">
+              <div class="booking-info">
+                <h4>Seminar Room C</h4>
+                <p>Aug 5, 2026 · 09:00–10:30 AM</p>
+                <p class="booking-meta">ID: RB-2026-0805-0012 · Completed</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" disabled>Cancel Booking</button>
+            </li>
+            <li class="booking-card">
+              <div class="booking-info">
+                <h4>Conference Room A</h4>
+                <p>Jul 28, 2026 · 03:00–04:30 PM</p>
+                <p class="booking-meta">ID: RB-2026-0728-0007 · Completed</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" disabled>Cancel Booking</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
